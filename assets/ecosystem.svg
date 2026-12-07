@@ -2,11 +2,13 @@
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .node rect{fill:#111b2e;stroke:#2c3d5e} .node .n{font-size:14px;font-weight:700;fill:#eef2f8} .node .v{font-size:12px;fill:#9fb2d3}
+.hot rect{stroke:#f2b84b;animation:glow 2.4s ease-in-out infinite} .hot .v{fill:#f2b84b}
+@keyframes glow{0%,100%{stroke-opacity:.35}50%{stroke-opacity:1}}
 .planned rect{fill:none;stroke:#44567a;stroke-dasharray:4 4} .planned .n,.planned .v{fill:#6f86ad}
 .flow{fill:none;stroke:#7aa2ff;stroke-width:1.6;stroke-dasharray:5 9;opacity:.8;animation:d 1.4s linear infinite}
 @keyframes d{to{stroke-dashoffset:-14}}
 .cap{font-size:12px;fill:#6f86ad}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+@media (prefers-reduced-motion:reduce){.flow,.hot rect{animation:none}}
 </style>
 <rect width="920" height="520" rx="14" fill="#0b1220"/><rect x=".5" y=".5" width="919" height="519" rx="13.5" fill="none" stroke="#24324d"/>
 <path class="flow" d="M200 98.0 L255 98.0"/>
@@ -17,15 +19,15 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <path class="flow" d="M340.0 126 L340.0 250"/>
 <path class="flow" d="M115.0 306 C115.0 392 790.0 392 790.0 306"/>
 <path class="flow" d="M115.0 70 C115.0 18 565.0 18 565.0 70"/>
-<g class="node"><a href="https://github.com/slimissa/iso3166"><rect x="30" y="70" width="170" height="56" rx="8"/><text class="n" x="42" y="93">iso3166</text><text class="v" x="42" y="113">v1.14.3 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/iso10383"><rect x="255" y="70" width="170" height="56" rx="8"/><text class="n" x="267" y="93">iso10383</text><text class="v" x="267" y="113">v1.1.9 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/exchange-calendar"><rect x="480" y="70" width="170" height="56" rx="8"/><text class="n" x="492" y="93">exchange-calendar</text><text class="v" x="492" y="113">v2.42.1 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/LAS_Shell"><rect x="705" y="70" width="170" height="56" rx="8"/><text class="n" x="717" y="93">LAS_Shell</text><text class="v" x="717" y="113">v0.5.0 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/iso4217"><rect x="30" y="250" width="170" height="56" rx="8"/><text class="n" x="42" y="273">iso4217</text><text class="v" x="42" y="293">v1.9.7 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/asset-identifiers"><rect x="255" y="250" width="170" height="56" rx="8"/><text class="n" x="267" y="273">asset-identifiers</text><text class="v" x="267" y="293">v1.4.0 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/corporate-actions"><rect x="480" y="250" width="170" height="56" rx="8"/><text class="n" x="492" y="273">corporate-actions</text><text class="v" x="492" y="293">v1.3.1 · 2d ago</text></a></g>
-<g class="node"><a href="https://github.com/slimissa/Tempus"><rect x="705" y="250" width="170" height="56" rx="8"/><text class="n" x="717" y="273">Tempus</text><text class="v" x="717" y="293">not public</text></a></g>
-<g class="node planned"><a href="https://github.com/slimissa/fin-conventions"><rect x="255" y="410" width="170" height="56" rx="8"/><text class="n" x="267" y="433">fin-conventions</text><text class="v" x="267" y="453">planned</text></a></g>
-<g class="node planned"><a href="https://github.com/slimissa/settlement-calendar"><rect x="480" y="410" width="170" height="56" rx="8"/><text class="n" x="492" y="433">settlement-calendar</text><text class="v" x="492" y="453">planned</text></a></g>
-<text class="cap" x="40" y="504">standards flow right to the tools that consume them · refreshed 2026-12-07 from the GitHub API</text>
+<g class="node"><rect x="30" y="70" width="170" height="56" rx="8"/><text class="n" x="42" y="93">iso3166</text><text class="v" x="42" y="113">v1.14.3 · today</text></g>
+<g class="node"><rect x="255" y="70" width="170" height="56" rx="8"/><text class="n" x="267" y="93">iso10383</text><text class="v" x="267" y="113">v1.1.9 · 13d ago</text></g>
+<g class="node"><rect x="480" y="70" width="170" height="56" rx="8"/><text class="n" x="492" y="93">exchange-calendar</text><text class="v" x="492" y="113">v2.43.0 · today</text></g>
+<g class="node"><rect x="705" y="70" width="170" height="56" rx="8"/><text class="n" x="717" y="93">LAS_Shell</text><text class="v" x="717" y="113">not public</text></g>
+<g class="node"><rect x="30" y="250" width="170" height="56" rx="8"/><text class="n" x="42" y="273">iso4217</text><text class="v" x="42" y="293">v1.9.7 · today</text></g>
+<g class="node"><rect x="255" y="250" width="170" height="56" rx="8"/><text class="n" x="267" y="273">asset-identifiers</text><text class="v" x="267" y="293">no tag · 49d ago</text></g>
+<g class="node"><rect x="480" y="250" width="170" height="56" rx="8"/><text class="n" x="492" y="273">corporate-actions</text><text class="v" x="492" y="293">v1.3.1 · 21d ago</text></g>
+<g class="node"><rect x="705" y="250" width="170" height="56" rx="8"/><text class="n" x="717" y="273">Tempus</text><text class="v" x="717" y="293">not public</text></g>
+<g class="node planned"><rect x="255" y="410" width="170" height="56" rx="8"/><text class="n" x="267" y="433">fin-conventions</text><text class="v" x="267" y="453">planned</text></g>
+<g class="node planned"><rect x="480" y="410" width="170" height="56" rx="8"/><text class="n" x="492" y="433" style="font-size:12.5px">settlement-calendar</text><text class="v" x="492" y="453">planned</text></g>
+<text class="cap" x="40" y="504">standards flow right to the tools that consume them · ▲ = new version in the last 7 days · refreshed 2026-12-07</text>
 </svg>
