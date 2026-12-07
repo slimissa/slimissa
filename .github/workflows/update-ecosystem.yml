@@ -2,8 +2,16 @@ name: Update profile
 on:
   schedule: [{cron: "17 */6 * * *"}]   # every 6 hours
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Generate and test, but do not commit"
+        type: boolean
+        default: false
   repository_dispatch:                 # instant refresh: a registry's release job can ping this repo
     types: [release]
+  push:                                # a change to the generator or its tests is tested at once
+    branches: [master]
+    paths: ["scripts/**", "tests/**", ".github/workflows/**"]
 permissions:
   contents: write
 concurrency:
@@ -15,10 +23,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
-      - run: python3 scripts/gen_profile.py
+      - name: Test the generator (offline)
+        run: python3 -m unittest discover -s tests -v
+      - name: Generate
+        run: python3 scripts/gen_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the contract the website reads
+        run: python3 -m unittest tests.test_gen_profile.Contract -v
       - name: Commit only if something changed
+        if: github.event.inputs.dry_run != 'true'
         run: |
           git add assets/ data/ README.md
           git diff --cached --quiet && exit 0
@@ -26,3 +40,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh profile versions"
           git push
+      - name: Show the result (dry run)
+        if: github.event.inputs.dry_run == 'true'
+        run: git status --short && git diff --stat
+      # GitHub disables scheduled workflows of a public repo after 60 days without activity. Re-enabling
+      # the workflow resets that counter, but GITHUB_TOKEN may not do it: this needs a fine-grained
+      # token (this repo only, Actions: read and write) saved as the secret KEEPALIVE_TOKEN.
+      # Without the secret the step does nothing, and the bot's commits are the only activity.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.KEEPALIVE_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "KEEPALIVE_TOKEN not set: skipped"; exit 0; fi
+          gh api -X PUT "repos/$REPO/actions/workflows/update-ecosystem.yml/enable"
+          echo "schedule re-enabled (inactivity counter reset)"
