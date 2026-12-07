@@ -7,6 +7,7 @@ import json, os, re, shutil, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "gen_profile.py")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
+STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\Z")     # ISO-8601 UTC, second precision
 KEYS = ("version", "since", "from", "status", "pushed_days_ago")
 
 
@@ -14,6 +15,8 @@ def contract_errors(doc):
     """The shape slimissa.github.io reads. Extra keys are allowed; none of these may go or change type."""
     errs = []
     if not isinstance(doc, dict): return ["top level is not an object"]
+    if not (isinstance(doc.get("generated_at"), str) and STAMP.match(doc["generated_at"])):
+        errs.append('"generated_at" is missing or not ISO-8601 UTC (YYYY-MM-DDTHH:MM:SSZ)')
     if not isinstance(doc.get("repos"), dict): errs.append('"repos" is not an object')
     if not isinstance(doc.get("bumps"), list): errs.append('"bumps" is not a list')
     for name, rec in (doc.get("repos") or {}).items():
@@ -75,6 +78,12 @@ class Contract(unittest.TestCase):
 class History(unittest.TestCase):
     def setUp(self): self.sb = Sandbox()
     def tearDown(self): self.sb.close()
+
+    def test_every_run_writes_generated_at(self):
+        s = self.sb.run({"iso4217": repo(["v1.0.0"])}, "2026-12-08")
+        self.assertEqual(s["generated_at"], "2026-12-08T12:00:00Z")      # PROFILE_TODAY pins noon UTC
+        s = self.sb.run({"iso4217": repo(["v1.0.0"])}, "2026-12-09")     # nothing else changed: still refreshed
+        self.assertEqual(s["generated_at"], "2026-12-09T12:00:00Z")
 
     def test_first_run_backfills_history_from_tag_dates(self):
         s = self.sb.run({"iso4217": repo(["v1.0.0", "v1.1.0", "v1.2.0", "junk"],

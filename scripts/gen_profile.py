@@ -4,7 +4,7 @@
 Writes:
   assets/hero.svg       alias-cycling banner (LASS / Le P'tit / WassWas) + a ticker tape of live versions
   assets/ecosystem.svg  dependency map, a node glows amber for BUMP_DAYS after its version changes
-  data/versions.json    current version per repo, its release date, the previous version, and every
+  data/versions.json    "generated_at" (UTC time of the run), current version per repo, its release date, the previous version, and every
                         release of the last BUMP_WINDOW_DAYS days (read by slimissa.github.io: keep its shape)
   README.md             only the block between <!-- versions:start --> and <!-- versions:end -->
 
@@ -57,6 +57,7 @@ NOW = (dt.datetime.fromisoformat(os.environ["PROFILE_TODAY"] + "T12:00:00+00:00"
        if os.environ.get("PROFILE_TODAY") else dt.datetime.now(dt.timezone.utc))
 TODAY = NOW.strftime("%Y-%m-%d")
 CUTOFF = (NOW.date() - dt.timedelta(days=BUMP_WINDOW_DAYS)).isoformat()
+GENERATED_AT = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")                  # ISO-8601 UTC, written on every run
 KEYS = ("version", "since", "from", "status", "pushed_days_ago")   # the contract: every repo has all five
 SEMVER = re.compile(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 
@@ -338,7 +339,8 @@ def main():
     open("assets/ecosystem.svg", "w", encoding="utf-8").write(ecosystem_svg(info))
     patch_readme(readme_block(info, bumps))
     with open(STATE, "w", encoding="utf-8") as f:
-        json.dump({"repos": info, "bumps": bumps, "tag_dates": cache}, f, indent=2, sort_keys=True); f.write("\n")
+        json.dump({"generated_at": GENERATED_AT, "repos": info, "bumps": bumps, "tag_dates": cache},
+                  f, indent=2, sort_keys=True); f.write("\n")
     print(f"ok: {len(read_ok)} repos read live, {len(bumps)} releases in the last {BUMP_WINDOW_DAYS} days")
 
 if __name__ == "__main__": main()
