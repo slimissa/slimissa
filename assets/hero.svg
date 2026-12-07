@@ -1,28 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" role="img" aria-label="Mohamed Salim Issa, aka Le P'tit. Lookahead bias should be a compile error.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" role="img" aria-label="LASS / Le P&#39;tit / WassWas, Mohamed Salim Issa. Lookahead bias should be a compile error.">
 <style>
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .sans{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-.tape{animation:tape 38s linear infinite}
-@keyframes tape{to{transform:translateX(-640px)}}
-.type{animation:type 9s steps(68) infinite}
-@keyframes type{0%{width:0}55%{width:556px}100%{width:556px}}
+.tape{animation:tape 43s linear infinite}
+@keyframes tape{to{transform:translateX(-950px)}}
+.alias{fill:#eef2f8;opacity:0;animation:alias 9s infinite}
+@keyframes alias{0%{opacity:0;transform:translateY(8px)}4.00%{opacity:1;transform:none}29.33%{opacity:1;transform:none}33.33%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+.typer{animation:type 9s steps(91) infinite}
+@keyframes type{0%{transform:none}60%,100%{transform:translateX(716px)}}
 .cur{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .tick{animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.tape,.type,.cur,.tick{animation:none}.type{width:556px}}
+@media (prefers-reduced-motion:reduce){.tape,.typer,.cur,.tick,.alias{animation:none}.alias{opacity:0}.alias:first-of-type{opacity:1}.typer{transform:translateX(716px)}}
 </style>
 <rect width="900" height="230" rx="14" fill="#0b1220"/>
 <rect x=".5" y=".5" width="899" height="229" rx="13.5" fill="none" stroke="#24324d"/>
 <clipPath id="tapeclip"><rect x="0" y="0" width="900" height="34" rx="14"/></clipPath>
 <g clip-path="url(#tapeclip)"><rect width="900" height="34" fill="#111b2e"/>
 <g class="tape mono" font-size="12" fill="#6f86ad">
-<text y="21" x="12">USD 840 · EUR 978 · JPY 392 · TND 788 · XNYS · XLON · XTKS · XPAR · US · DE · JP · TN · ACT/360 · 30/360 · ACT/ACT ISDA · T+1 · USD 840 · EUR 978 · JPY 392 · TND 788 · XNYS · XLON · XTKS · XPAR · US · DE · JP · TN · ACT/360 · 30/360 · ACT/ACT ISDA · T+1 · USD 840 · EUR 978 · JPY 392 · TND 788 · XNYS · XLON · XTKS · XPAR</text></g></g>
+<text y="21" x="12" textLength="950" lengthAdjust="spacingAndGlyphs" xml:space="preserve">USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
+<text y="21" x="962" textLength="950" lengthAdjust="spacingAndGlyphs" xml:space="preserve">USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
+</g></g>
 <rect x="860" y="0" width="40" height="34" fill="#111b2e"/><circle class="tick" cx="880" cy="17" r="4" fill="#f2b84b"/>
-<text class="sans" x="36" y="96" font-size="38" font-weight="700" fill="#eef2f8" letter-spacing="-.5">Mohamed Salim Issa</text>
-<text class="sans" x="38" y="124" font-size="15" fill="#9fb2d3">aka Le P'tit · CTO, QuantOS · Kairouan, Tunisia</text>
+<g>
+<text class="sans alias" x="36" y="96" font-size="40" font-weight="800" letter-spacing="-.5" style="animation-delay:0s">LASS</text>
+<text class="sans alias" x="36" y="96" font-size="40" font-weight="800" letter-spacing="-.5" style="animation-delay:3s">Le P&#39;tit</text>
+<text class="sans alias" x="36" y="96" font-size="40" font-weight="800" letter-spacing="-.5" style="animation-delay:6s">WassWas</text>
+</g>
+<text class="sans" x="38" y="124" font-size="15" fill="#9fb2d3">Mohamed Salim Issa · aka LASS · Le P&#39;tit · WassWas · CTO, QuantOS · Kairouan, Tunisia</text>
 <text class="sans" x="38" y="152" font-size="17" fill="#f2b84b">Lookahead bias should be a compile error.</text>
-<clipPath id="typeclip"><rect class="type" x="38" y="170" width="556" height="34"/></clipPath>
-<g clip-path="url(#typeclip)"><text class="mono" x="38" y="192" font-size="13" fill="#7aa2ff">@09:30 universe SPY | momentum_filter | risk_filter ?> risk_check.py | execute ~> 2020:2023</text></g>
-<rect class="cur" x="598" y="180" width="8" height="15" fill="#7aa2ff"/>
+<text class="mono" x="38" y="192" font-size="13" fill="#7aa2ff">@09:30 universe SPY | momentum_filter | risk_filter ?&gt; risk_check.py | execute ~&gt; 2020:2023</text>
+<g class="typer"><rect x="38" y="172" width="730" height="30" fill="#0b1220"/><rect class="cur" x="38" y="180" width="8" height="15" fill="#7aa2ff"/></g>
 </svg>
