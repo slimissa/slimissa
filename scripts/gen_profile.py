@@ -19,7 +19,7 @@ OWNER = "slimissa"
 ALIASES = ["LASS", "Le P'tit", "WassWas"]
 REAL_NAME = "Mohamed Salim Issa"
 TAGLINE = "Lookahead bias should be a compile error."
-ROLE = "CTO, QuantOS · Kairouan, Tunisia"
+ROLE = "Founder, QuantOS (project) · Kairouan, Tunisia"
 BUMP_DAYS = 7      # how long a new version is flagged with ▲
 KEEP_BUMPS = 12    # release-tape history length
 

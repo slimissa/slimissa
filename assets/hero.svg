@@ -28,7 +28,7 @@
 <text class="sans alias" x="36" y="96" font-size="40" font-weight="800" letter-spacing="-.5" style="animation-delay:3s">Le P&#39;tit</text>
 <text class="sans alias" x="36" y="96" font-size="40" font-weight="800" letter-spacing="-.5" style="animation-delay:6s">WassWas</text>
 </g>
-<text class="sans" x="38" y="124" font-size="15" fill="#9fb2d3">Mohamed Salim Issa · aka LASS · Le P&#39;tit · WassWas · CTO, QuantOS · Kairouan, Tunisia</text>
+<text class="sans" x="38" y="124" font-size="15" fill="#9fb2d3">Mohamed Salim Issa · aka LASS · Le P&#39;tit · WassWas · Founder, QuantOS (project) · Kairouan, Tunisia</text>
 <text class="sans" x="38" y="152" font-size="17" fill="#f2b84b">Lookahead bias should be a compile error.</text>
 <text class="mono" x="38" y="192" font-size="13" fill="#7aa2ff">@09:30 universe SPY | momentum_filter | risk_filter ?&gt; risk_check.py | execute ~&gt; 2020:2023</text>
 <g class="typer"><rect x="38" y="172" width="730" height="30" fill="#0b1220"/><rect class="cur" x="38" y="180" width="8" height="15" fill="#7aa2ff"/></g>

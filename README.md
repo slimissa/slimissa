@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.svg" alt="LASS, aka Le P'tit, aka WassWas. Mohamed Salim Issa, CTO of QuantOS. Lookahead bias should be a compile error." width="100%"></p>
+<p align="center"><img src="assets/hero.svg" alt="LASS, aka Le P'tit, aka WassWas. Mohamed Salim Issa, Founder of QuantOS (project). Lookahead bias should be a compile error." width="100%"></p>
 
 ```text
 $ whoami
@@ -31,10 +31,10 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 
 | | |
 |---|---|
-| **Registries** (Apache 2.0) | [iso4217](https://github.com/slimissa/iso4217) currencies · [iso3166](https://github.com/slimissa/iso3166) countries, with dated EU/EEA/eurozone membership · [iso10383](https://github.com/slimissa/iso10383) market identifier codes · [exchange-calendar](https://github.com/slimissa/exchange-calendar) trading calendars with their evidence |
+| **Registries** (Apache 2.0) | [iso4217](https://github.com/slimissa/iso4217) currencies · [iso3166](https://github.com/slimissa/iso3166) countries, with dated EU/EEA/eurozone membership · [iso10383](https://github.com/slimissa/iso10383) market identifier codes · [exchange-calendar](https://github.com/slimissa/exchange-calendar) trading calendars with their evidence · [corporate-actions](https://github.com/slimissa/corporate-actions) corporate actions · [asset-identifiers](https://github.com/slimissa/asset-identifiers) asset identifiers (built, release pending) |
 | **Tools** | LAS_Shell a trading shell in C where a strategy is a pipeline (private for now) |
 | **Research** | [CAGOULE](https://github.com/slimissa/cagoule) a from-scratch cipher inside a standard AEAD envelope. Research only, not for production (MIT) |
-| **In development** | Tempus a finance-first compiled language (private for now) |
+| **In development** | [qlf-sentinel](https://github.com/slimissa/qlf-sentinel) watches the contracts between the registries and the health of their sources (Apache 2.0) · Tempus a finance-first compiled language (private for now) |
 | **Planned, not released** | fin-conventions · settlement-calendar · QLF · DeBou |
 
 ## Contribute
@@ -43,4 +43,6 @@ The registries share one release discipline and one test contract. Start with `R
 
 ## Contact
 
-<your email or LinkedIn>
+- Email: [slimissabara@gmail.com](mailto:slimissabara@gmail.com)
+- LinkedIn: [mohamed-salim-issa-a8536a365](https://www.linkedin.com/in/mohamed-salim-issa-a8536a365/)
+<!-- - Website: [slimissa.github.io](https://slimissa.github.io) -->
