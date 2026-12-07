@@ -18,13 +18,16 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 <!-- versions:start -->
 | Project | Version | Since | Previous |
 |---|---|---|---|
-| [iso3166](https://github.com/slimissa/iso3166) | `v1.14.3` | – | – |
-| [iso10383](https://github.com/slimissa/iso10383) | `v1.1.9` | – | – |
-| [exchange-calendar](https://github.com/slimissa/exchange-calendar) | `v2.43.0` | – | – |
-| [iso4217](https://github.com/slimissa/iso4217) | `v1.9.7` | – | – |
-| [asset-identifiers](https://github.com/slimissa/asset-identifiers) | unreleased | – | – |
-| [corporate-actions](https://github.com/slimissa/corporate-actions) | `v1.3.1` | – | – |
-| [cagoule](https://github.com/slimissa/cagoule) | `v3.1.0` | – | – |
+| [iso3166](https://github.com/slimissa/iso3166) | `v1.14.3` 🟢 ▲ | 2026-12-07 | `v1.14.2` |
+| [iso10383](https://github.com/slimissa/iso10383) | `v1.1.9` | 2026-11-24 | `v1.1.8` |
+| [exchange-calendar](https://github.com/slimissa/exchange-calendar) | `v2.43.0` 🟢 ▲ | 2026-12-07 | `v2.42.1` |
+| [iso4217](https://github.com/slimissa/iso4217) | `v1.9.7` | 2026-11-28 | `v1.9.6` |
+| [asset-identifiers](https://github.com/slimissa/asset-identifiers) | built, release pending | – | – |
+| [corporate-actions](https://github.com/slimissa/corporate-actions) | `v1.3.1` | 2026-11-16 | `v1.3.0` |
+| [cagoule](https://github.com/slimissa/cagoule) | `v3.1.0` | 2026-08-10 | `v3.0.0` |
+| [qlf-sentinel](https://github.com/slimissa/qlf-sentinel) | unreleased | – | – |
+
+**Release tape:** `2026-12-07` **iso3166** v1.14.2 → v1.14.3 · `2026-12-07` **exchange-calendar** v2.42.1 → v2.43.0 · `2026-12-06` **iso3166** v1.14.1 → v1.14.2 · `2026-11-29` **iso3166** v1.14.0 → v1.14.1 · `2026-11-29` **exchange-calendar** v2.42.0 → v2.42.1 · `2026-11-29` **exchange-calendar** v2.41.0 → v2.42.0
 
 <sub>Refreshed 2026-12-07 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
 <!-- versions:end -->

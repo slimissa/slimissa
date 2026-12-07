@@ -2,8 +2,8 @@
 <style>
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .sans{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-.tape{animation:tape 88s linear infinite}
-@keyframes tape{to{transform:translateX(-1937px)}}
+.tape{animation:tape 89s linear infinite}
+@keyframes tape{to{transform:translateX(-1966px)}}
 .alias{fill:#eef2f8;opacity:0;animation:alias 9s infinite}
 @keyframes alias{0%{opacity:0;transform:translateY(8px)}4.00%{opacity:1;transform:none}29.33%{opacity:1;transform:none}33.33%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
 .typer{animation:type 9s steps(91) infinite}
@@ -19,8 +19,8 @@
 <clipPath id="tapeclip"><rect x="0" y="0" width="900" height="34" rx="14"/></clipPath>
 <g clip-path="url(#tapeclip)"><rect width="900" height="34" fill="#111b2e"/>
 <g class="tape mono" font-size="12" fill="#6f86ad">
-<text y="21" x="12" textLength="1937" lengthAdjust="spacingAndGlyphs" xml:space="preserve">iso3166 v1.14.3  ·  iso10383 v1.1.9  ·  exchange-calendar v2.43.0  ·  iso4217 v1.9.7  ·  corporate-actions v1.3.1  ·  cagoule v3.1.0  ·  USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
-<text y="21" x="1949" textLength="1937" lengthAdjust="spacingAndGlyphs" xml:space="preserve">iso3166 v1.14.3  ·  iso10383 v1.1.9  ·  exchange-calendar v2.43.0  ·  iso4217 v1.9.7  ·  corporate-actions v1.3.1  ·  cagoule v3.1.0  ·  USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
+<text y="21" x="12" textLength="1966" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#3fd17a">iso3166 v1.14.3 ▲</tspan>  ·  iso10383 v1.1.9  ·  <tspan fill="#3fd17a">exchange-calendar v2.43.0 ▲</tspan>  ·  iso4217 v1.9.7  ·  corporate-actions v1.3.1  ·  cagoule v3.1.0  ·  USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
+<text y="21" x="1978" textLength="1966" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#3fd17a">iso3166 v1.14.3 ▲</tspan>  ·  iso10383 v1.1.9  ·  <tspan fill="#3fd17a">exchange-calendar v2.43.0 ▲</tspan>  ·  iso4217 v1.9.7  ·  corporate-actions v1.3.1  ·  cagoule v3.1.0  ·  USD 840  ·  EUR 978  ·  JPY 392  ·  TND 788  ·  XNYS  ·  XLON  ·  XTKS  ·  XPAR  ·  ACT/360  ·  30/360  ·  ACT/ACT ISDA  ·  T+1  ·  </text>
 </g></g>
 <rect x="860" y="0" width="40" height="34" fill="#111b2e"/><circle class="tick" cx="880" cy="17" r="4" fill="#f2b84b"/>
 <g>
