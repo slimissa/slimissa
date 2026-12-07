@@ -5,6 +5,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .hot rect{stroke:#f2b84b;animation:glow 2.4s ease-in-out infinite} .hot .v{fill:#f2b84b}
 @keyframes glow{0%,100%{stroke-opacity:.35}50%{stroke-opacity:1}}
 .planned rect{fill:none;stroke:#44567a;stroke-dasharray:4 4} .planned .n,.planned .v{fill:#6f86ad}
+.private rect{fill:#0e1626;stroke:#3a4a6b;stroke-dasharray:1 3} .private .v{fill:#6f86ad;font-style:italic}
 .flow{fill:none;stroke:#7aa2ff;stroke-width:1.6;stroke-dasharray:5 9;opacity:.8;animation:d 1.4s linear infinite}
 @keyframes d{to{stroke-dashoffset:-14}}
 .cap{font-size:12px;fill:#6f86ad}
@@ -22,11 +23,11 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <g class="node"><rect x="30" y="70" width="170" height="56" rx="8"/><text class="n" x="42" y="93">iso3166</text><text class="v" x="42" y="113">v1.14.3 · today</text></g>
 <g class="node"><rect x="255" y="70" width="170" height="56" rx="8"/><text class="n" x="267" y="93">iso10383</text><text class="v" x="267" y="113">v1.1.9 · 13d ago</text></g>
 <g class="node"><rect x="480" y="70" width="170" height="56" rx="8"/><text class="n" x="492" y="93">exchange-calendar</text><text class="v" x="492" y="113">v2.43.0 · today</text></g>
-<g class="node"><rect x="705" y="70" width="170" height="56" rx="8"/><text class="n" x="717" y="93">LAS_Shell</text><text class="v" x="717" y="113">not public</text></g>
+<g class="node private"><rect x="705" y="70" width="170" height="56" rx="8"/><text class="n" x="717" y="93">LAS_Shell</text><text class="v" x="717" y="113">private · in dev</text></g>
 <g class="node"><rect x="30" y="250" width="170" height="56" rx="8"/><text class="n" x="42" y="273">iso4217</text><text class="v" x="42" y="293">v1.9.7 · today</text></g>
-<g class="node"><rect x="255" y="250" width="170" height="56" rx="8"/><text class="n" x="267" y="273">asset-identifiers</text><text class="v" x="267" y="293">no tag · 49d ago</text></g>
+<g class="node"><rect x="255" y="250" width="170" height="56" rx="8"/><text class="n" x="267" y="273">asset-identifiers</text><text class="v" x="267" y="293">unreleased</text></g>
 <g class="node"><rect x="480" y="250" width="170" height="56" rx="8"/><text class="n" x="492" y="273">corporate-actions</text><text class="v" x="492" y="293">v1.3.1 · 21d ago</text></g>
-<g class="node"><rect x="705" y="250" width="170" height="56" rx="8"/><text class="n" x="717" y="273">Tempus</text><text class="v" x="717" y="293">not public</text></g>
+<g class="node private"><rect x="705" y="250" width="170" height="56" rx="8"/><text class="n" x="717" y="273">Tempus</text><text class="v" x="717" y="293">private · in dev</text></g>
 <g class="node planned"><rect x="255" y="410" width="170" height="56" rx="8"/><text class="n" x="267" y="433">fin-conventions</text><text class="v" x="267" y="453">planned</text></g>
 <g class="node planned"><rect x="480" y="410" width="170" height="56" rx="8"/><text class="n" x="492" y="433" style="font-size:12.5px">settlement-calendar</text><text class="v" x="492" y="453">planned</text></g>
 <text class="cap" x="40" y="504">standards flow right to the tools that consume them · ▲ = new version in the last 7 days · refreshed 2026-12-07</text>

@@ -1,17 +1,11 @@
 {
   "bumps": [],
   "repos": {
-    "LAS_Shell": {
-      "status": "not public"
-    },
-    "Tempus": {
-      "status": "not public"
-    },
     "asset-identifiers": {
       "from": null,
       "pushed_days_ago": 49,
       "since": null,
-      "status": "no tag",
+      "status": "unreleased",
       "version": null
     },
     "cagoule": {

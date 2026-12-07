@@ -21,11 +21,9 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 | [iso3166](https://github.com/slimissa/iso3166) | `v1.14.3` | – | – |
 | [iso10383](https://github.com/slimissa/iso10383) | `v1.1.9` | – | – |
 | [exchange-calendar](https://github.com/slimissa/exchange-calendar) | `v2.43.0` | – | – |
-| [LAS_Shell](https://github.com/slimissa/LAS_Shell) | not public | – | – |
 | [iso4217](https://github.com/slimissa/iso4217) | `v1.9.7` | – | – |
-| [asset-identifiers](https://github.com/slimissa/asset-identifiers) | no tag | – | – |
+| [asset-identifiers](https://github.com/slimissa/asset-identifiers) | unreleased | – | – |
 | [corporate-actions](https://github.com/slimissa/corporate-actions) | `v1.3.1` | – | – |
-| [Tempus](https://github.com/slimissa/Tempus) | not public | – | – |
 | [cagoule](https://github.com/slimissa/cagoule) | `v3.1.0` | – | – |
 
 <sub>Refreshed 2026-12-07 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
