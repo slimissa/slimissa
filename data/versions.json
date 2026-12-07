@@ -12,37 +12,44 @@
       "from": null,
       "pushed_days_ago": 114,
       "since": null,
+      "status": null,
       "version": "v3.1.0"
     },
     "corporate-actions": {
       "from": null,
       "pushed_days_ago": 21,
       "since": null,
+      "status": null,
       "version": "v1.3.1"
     },
     "exchange-calendar": {
       "from": null,
       "pushed_days_ago": 0,
       "since": null,
+      "status": null,
       "version": "v2.43.0"
     },
     "iso10383": {
       "from": null,
       "pushed_days_ago": 13,
       "since": null,
+      "status": null,
       "version": "v1.1.9"
     },
     "iso3166": {
       "from": null,
       "pushed_days_ago": 0,
       "since": null,
+      "status": null,
       "version": "v1.14.3"
     },
     "iso4217": {
       "from": null,
       "pushed_days_ago": 0,
       "since": null,
+      "status": null,
       "version": "v1.9.7"
     }
-  }
+  },
+  "tag_dates": {}
 }

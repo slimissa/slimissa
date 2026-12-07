@@ -4,14 +4,23 @@
 Writes:
   assets/hero.svg       alias-cycling banner (LASS / Le P'tit / WassWas) + a ticker tape of live versions
   assets/ecosystem.svg  dependency map, a node glows amber for BUMP_DAYS after its version changes
-  data/versions.json    state: current version per repo + the last bumps (this is how "changed" is known)
+  data/versions.json    current version per repo, its release date, the previous version, and every
+                        release of the last BUMP_WINDOW_DAYS days (read by slimissa.github.io: keep its shape)
   README.md             only the block between <!-- versions:start --> and <!-- versions:end -->
 
-Safety: a repo that cannot be read keeps its last known version from data/versions.json, so a
-rate limit or an outage never blanks the profile. Exits 1 without writing if nothing is known at all.
+History comes from the tags themselves: "since" is the release date of the current tag (tagger date
+for an annotated tag, commit date otherwise), "from" is the previous semver tag, and "bumps" lists the
+releases of the last BUMP_WINDOW_DAYS days. Tag dates are cached in data/versions.json ("tag_dates"),
+so each tag costs API calls once. If a date cannot be read, a version change seen between two runs is
+still recorded, dated the day it was seen.
+
+Safety: a repo that cannot be read keeps its last known record, so a rate limit or an outage never
+blanks the profile. Exits 1 without writing if nothing is known at all.
 
 Offline preview: PROFILE_FIXTURE=fixture.json python3 scripts/gen_profile.py
-  fixture.json = {"iso4217": {"tags": ["v1.2.0", "v1.3.0"], "pushed_days_ago": 2}, ...}
+  fixture.json = {"iso4217": {"tags": ["v1.2.0", "v1.3.0"], "dates": {"v1.3.0": "2026-12-01"},
+                              "pushed_days_ago": 2}, ...}          ("dates" is optional)
+PROFILE_TODAY=YYYY-MM-DD pins the clock (tests).
 """
 import datetime as dt, json, os, re, sys, urllib.error, urllib.request
 
@@ -20,8 +29,9 @@ ALIASES = ["LASS", "Le P'tit", "WassWas"]
 REAL_NAME = "Mohamed Salim Issa"
 TAGLINE = "Lookahead bias should be a compile error."
 ROLE = "Founder, QuantOS (project) · Kairouan, Tunisia"
-BUMP_DAYS = 7      # how long a new version is flagged with ▲
-KEEP_BUMPS = 12    # release-tape history length
+BUMP_DAYS = 7            # how long a new version is flagged with ▲
+BUMP_WINDOW_DAYS = 30    # how far back "bumps" goes
+MAX_TAGS_DATED = 12      # per repo and run: bounds the API calls spent on dating tags
 
 # name: (x, y, kind) on the map; pos None = not on the map, but still versioned in the README and tape
 # kind: live = public, queried · private = drawn on the map, never queried or linked · planned = dashed
@@ -31,8 +41,10 @@ REPOS = {
     "iso4217": (30, 250, "live"), "asset-identifiers": (255, 250, "live"),
     "corporate-actions": (480, 250, "live"), "Tempus": (705, 250, "private"),
     "fin-conventions": (255, 410, "planned"), "settlement-calendar": (480, 410, "planned"),
-    "cagoule": (None, None, "live"),
+    "cagoule": (None, None, "live"), "qlf-sentinel": (None, None, "live"),
 }
+# shown instead of "unreleased" for a public repo that has no semver tag yet
+STATUS_NOTE = {"asset-identifiers": "built, release pending"}
 W, H = 170, 56
 EDGES = [("iso3166", "iso10383"), ("iso10383", "exchange-calendar"), ("exchange-calendar", "LAS_Shell"),
          ("iso4217", "asset-identifiers"), ("asset-identifiers", "corporate-actions"),
@@ -41,8 +53,11 @@ MARKET = ["USD 840", "EUR 978", "JPY 392", "TND 788", "XNYS", "XLON", "XTKS", "X
           "ACT/360", "30/360", "ACT/ACT ISDA", "T+1"]
 
 STATE = "data/versions.json"
-NOW = dt.datetime.now(dt.timezone.utc)
+NOW = (dt.datetime.fromisoformat(os.environ["PROFILE_TODAY"] + "T12:00:00+00:00")
+       if os.environ.get("PROFILE_TODAY") else dt.datetime.now(dt.timezone.utc))
 TODAY = NOW.strftime("%Y-%m-%d")
+CUTOFF = (NOW.date() - dt.timedelta(days=BUMP_WINDOW_DAYS)).isoformat()
+KEYS = ("version", "since", "from", "status", "pushed_days_ago")   # the contract: every repo has all five
 SEMVER = re.compile(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 
 
@@ -62,27 +77,67 @@ def semver_key(name):
     # a stable release sorts above any prerelease of the same number
     return (int(major), int(minor), int(patch), pre is None, pre or "")
 
-def pick(tags):
+def chain(tags):
+    """Semver tags, newest first. Stable releases only, unless there is no stable release at all."""
     keyed = [(k, t) for t in tags if (k := semver_key(t))]
-    if not keyed: return None
     stable = [kt for kt in keyed if kt[0][3]]
-    return max(stable or keyed)[1]
+    return [t for _, t in sorted(stable or keyed, reverse=True)]
+
+def pick(tags):
+    c = chain(tags)
+    return c[0] if c else None
 
 def fetch(repo, fixture):
-    """-> (version or None, days since last push or None). Raises on failure."""
+    """-> (semver chain newest first, days since last push or None). Raises on failure."""
     if fixture is not None:
         f = fixture[repo]
-        return pick(f.get("tags", [])), f.get("pushed_days_ago")
-    tags = [t["name"] for t in api(f"/repos/{OWNER}/{repo}/tags?per_page=100")]
+        return chain(f.get("tags", [])), f.get("pushed_days_ago")
+    tags, page = [], 1
+    while page <= 5:                       # the API does not sort tags by semver: read them all
+        batch = api(f"/repos/{OWNER}/{repo}/tags?per_page=100&page={page}")
+        tags += [t["name"] for t in batch]
+        if len(batch) < 100: break
+        page += 1
     pushed = api(f"/repos/{OWNER}/{repo}")["pushed_at"]
     age = (NOW - dt.datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days
-    return pick(tags), age
+    return chain(tags), age
+
+def tag_date(repo, tag, cache, fixture):
+    """Release date of a tag (YYYY-MM-DD), or None if it cannot be read. Cached across runs."""
+    c = cache.setdefault(repo, {})
+    if tag in c: return c[tag]
+    try:
+        if fixture is not None:
+            d = fixture[repo].get("dates", {}).get(tag)
+        else:
+            obj = api(f"/repos/{OWNER}/{repo}/git/ref/tags/{tag}")["object"]
+            if obj["type"] == "tag":       # annotated: the tagger date is the release date
+                d = api(f"/repos/{OWNER}/{repo}/git/tags/{obj['sha']}")["tagger"]["date"]
+            else:                          # lightweight: the tagged commit's date
+                d = api(f"/repos/{OWNER}/{repo}/git/commits/{obj['sha']}")["committer"]["date"]
+            d = d[:10]
+    except Exception as e:
+        print(f"warn: {repo} {tag}: cannot date tag: {e}", file=sys.stderr)
+        return None
+    if d: c[tag] = d
+    return d
+
+def history(repo, tags, cache, fixture):
+    """-> (since, from, bumps) for one repo, from its tags. bumps: releases on or after CUTOFF."""
+    since = tag_date(repo, tags[0], cache, fixture)
+    frm = tags[1] if len(tags) > 1 else None
+    bumps = []
+    for i, tag in enumerate(tags[:MAX_TAGS_DATED]):
+        d = since if i == 0 else tag_date(repo, tag, cache, fixture)
+        if d is None or d < CUTOFF: break
+        bumps.append({"repo": repo, "from": tags[i + 1] if i + 1 < len(tags) else None, "to": tag, "date": d})
+    return since, frm, bumps
 
 def load_state():
     try:
         with open(STATE, encoding="utf-8") as f: return json.load(f)
     except FileNotFoundError:
-        return {"repos": {}, "bumps": []}
+        return {"repos": {}, "bumps": [], "tag_dates": {}}
 
 def days_since(date):
     return (NOW.date() - dt.date.fromisoformat(date)).days if date else None
@@ -237,40 +292,53 @@ def main():
     if os.environ.get("PROFILE_FIXTURE"):
         fixture = json.load(open(os.environ["PROFILE_FIXTURE"], encoding="utf-8"))
     state = load_state()
-    old, bumps = state.get("repos", {}), state.get("bumps", [])
-    info, read = {}, 0
+    old, old_bumps = state.get("repos", {}), state.get("bumps", [])
+    cache = state.get("tag_dates", {})
+    info, new_bumps, read_ok = {}, [], set()
     for name, (_, _, kind) in REPOS.items():
         if kind != "live": continue
-        prev = dict(old.get(name, {}))
+        prev = {k: old.get(name, {}).get(k) for k in KEYS}
         try:
-            v, age = fetch(name, fixture); read += 1
+            tags, age = fetch(name, fixture)
         except urllib.error.HTTPError as e:
             print(f"warn: {name}: {e}", file=sys.stderr)
-            if not prev.get("version"): prev["status"] = "not public" if e.code == 404 else "n/a"
+            if not prev["version"]: prev["status"] = "not public" if e.code == 404 else "n/a"
             info[name] = prev; continue
         except Exception as e:
             print(f"warn: {name}: {e}", file=sys.stderr); info[name] = prev; continue
-        rec = {"version": v, "pushed_days_ago": age, "since": prev.get("since"), "from": prev.get("from")}
-        if v is None:
-            rec["status"] = "unreleased"
-        elif v != prev.get("version"):
-            first_sight = prev.get("version") is None
-            rec["from"] = prev.get("version")
-            rec["since"] = None if first_sight else TODAY  # unknown on first sight, don't fake a date
-            if not first_sight:  # the first run seeds state; it is not a "bump"
-                bumps.insert(0, {"repo": name, "from": prev["version"], "to": v, "date": TODAY})
+        read_ok.add(name)
+        rec = {"version": None, "since": None, "from": None, "status": None, "pushed_days_ago": age}
+        if not tags:
+            rec["status"] = STATUS_NOTE.get(name, "unreleased")
+        else:
+            v = rec["version"] = tags[0]
+            since, frm, bumps = history(name, tags, cache, fixture)
+            rec["since"], rec["from"] = since, frm
+            new_bumps += bumps
+            if since is None:                       # tag date unreadable: fall back to what runs saw
+                if prev["version"] and v != prev["version"]:
+                    rec["since"], rec["from"] = TODAY, prev["version"]
+                    new_bumps.append({"repo": name, "from": prev["version"], "to": v, "date": TODAY})
+                elif v == prev["version"]:
+                    rec["since"] = prev["since"]
+            if prev["version"] and v != prev["version"]:
                 print(f"bump: {name} {prev['version']} -> {v}")
+            cache[name] = {t: d for t, d in cache.get(name, {}).items() if t in tags[:MAX_TAGS_DATED]}
         info[name] = rec
-    if read == 0 and not any(r.get("version") for r in info.values()):
+    if not read_ok and not any(r.get("version") for r in info.values()):
         sys.exit("error: no repository readable and no saved state; nothing written")
-    bumps = bumps[:KEEP_BUMPS]
+
+    # releases of the window: fresh ones from the tags, plus remembered ones not re-derived this run
+    seen = {(b["repo"], b["to"]) for b in new_bumps}
+    bumps = new_bumps + [b for b in old_bumps if (b["repo"], b["to"]) not in seen]
+    bumps = sorted((b for b in bumps if b["date"] >= CUTOFF), key=lambda b: (b["date"], b["repo"], b["to"]), reverse=True)
 
     os.makedirs("assets", exist_ok=True); os.makedirs("data", exist_ok=True)
     open("assets/hero.svg", "w", encoding="utf-8").write(hero_svg(info))
     open("assets/ecosystem.svg", "w", encoding="utf-8").write(ecosystem_svg(info))
     patch_readme(readme_block(info, bumps))
     with open(STATE, "w", encoding="utf-8") as f:
-        json.dump({"repos": info, "bumps": bumps}, f, indent=2, sort_keys=True); f.write("\n")
-    print(f"ok: {read} repos read live, {len(bumps)} bumps in history")
+        json.dump({"repos": info, "bumps": bumps, "tag_dates": cache}, f, indent=2, sort_keys=True); f.write("\n")
+    print(f"ok: {len(read_ok)} repos read live, {len(bumps)} releases in the last {BUMP_WINDOW_DAYS} days")
 
 if __name__ == "__main__": main()
