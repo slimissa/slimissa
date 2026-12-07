@@ -1,12 +1,23 @@
-<p align="center"><img src="assets/hero.svg" alt="Mohamed Salim Issa, aka Le P'tit. Lookahead bias should be a compile error." width="100%"></p>
+<p align="center"><img src="assets/hero.svg" alt="LASS, aka Le P'tit, aka WassWas. Mohamed Salim Issa, CTO of QuantOS. Lookahead bias should be a compile error." width="100%"></p>
 
-I build verifiable infrastructure for quantitative finance: reference-data registries, a financial language, and a trading shell. Every number in the docs is checked by CI, or it doesn't ship.
+```text
+$ whoami
+LASS · Le P'tit · WassWas        # same person, three call signs
+$ cat ~/.motto
+Every number in the docs is checked by CI, or it doesn't ship.
+```
+
+I build verifiable infrastructure for quantitative finance: reference-data registries, a financial language, and a trading shell.
 
 ## The ecosystem
 
 <p align="center"><img src="assets/ecosystem.svg" alt="Dependency map of the QuantOS registries with their latest versions" width="100%"></p>
 
-The map above is regenerated daily from the GitHub API, so the versions are never stale.
+## Live versions
+
+<!-- versions:start -->
+_Filled in by `scripts/gen_profile.py` on the next run._
+<!-- versions:end -->
 
 | | |
 |---|---|
