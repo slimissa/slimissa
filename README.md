@@ -1,0 +1,24 @@
+<p align="center"><img src="assets/hero.svg" alt="Mohamed Salim Issa, aka Le P'tit. Lookahead bias should be a compile error." width="100%"></p>
+
+I build verifiable infrastructure for quantitative finance: reference-data registries, a financial language, and a trading shell. Every number in the docs is checked by CI, or it doesn't ship.
+
+## The ecosystem
+
+<p align="center"><img src="assets/ecosystem.svg" alt="Dependency map of the QuantOS registries with their latest versions" width="100%"></p>
+
+The map above is regenerated daily from the GitHub API, so the versions are never stale.
+
+| | |
+|---|---|
+| **Registries** (Apache 2.0) | [iso4217](https://github.com/slimissa/iso4217) currencies · [iso3166](https://github.com/slimissa/iso3166) countries, with dated EU/EEA/eurozone membership · [iso10383](https://github.com/slimissa/iso10383) market identifier codes · [exchange-calendar](https://github.com/slimissa/exchange-calendar) trading calendars with their evidence |
+| **Tools** | [LAS_Shell](https://github.com/slimissa/LAS_Shell) a trading shell in C where a strategy is a pipeline (MIT) |
+| **Research** | [CAGOULE](https://github.com/slimissa/cagoule) a from-scratch cipher inside a standard AEAD envelope. Research only, not for production (MIT) |
+| **Planned, not released** | fin-conventions · settlement-calendar · QLF · DeBou |
+
+## Contribute
+
+The registries share one release discipline and one test contract. Start with `RELEASE_PATTERN.md` in any of them.
+
+## Contact
+
+<your email or LinkedIn>
