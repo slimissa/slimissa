@@ -1,22 +1,28 @@
-name: Update ecosystem map
+name: Update profile
 on:
-  schedule: [{cron: "17 5 * * *"}]
+  schedule: [{cron: "17 */6 * * *"}]   # every 6 hours
   workflow_dispatch:
+  repository_dispatch:                 # instant refresh: a registry's release job can ping this repo
+    types: [release]
 permissions:
   contents: write
+concurrency:
+  group: profile-update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4   # pin to a commit SHA, as in your registries
-      - run: python3 scripts/gen_ecosystem.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - run: python3 scripts/gen_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit only if the map changed
+      - name: Commit only if something changed
         run: |
-          git diff --quiet assets/ecosystem.svg && exit 0
+          git add assets/ data/ README.md
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ecosystem.svg
-          git commit -m "chore: refresh ecosystem map"
+          git commit -m "chore: refresh profile versions"
           git push
