@@ -34,8 +34,9 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 | | |
 |---|---|
 | **Registries** (Apache 2.0) | [iso4217](https://github.com/slimissa/iso4217) currencies · [iso3166](https://github.com/slimissa/iso3166) countries, with dated EU/EEA/eurozone membership · [iso10383](https://github.com/slimissa/iso10383) market identifier codes · [exchange-calendar](https://github.com/slimissa/exchange-calendar) trading calendars with their evidence |
-| **Tools** | [LAS_Shell](https://github.com/slimissa/LAS_Shell) a trading shell in C where a strategy is a pipeline (MIT) |
+| **Tools** | LAS_Shell a trading shell in C where a strategy is a pipeline (private for now) |
 | **Research** | [CAGOULE](https://github.com/slimissa/cagoule) a from-scratch cipher inside a standard AEAD envelope. Research only, not for production (MIT) |
+| **In development** | Tempus a finance-first compiled language (private for now) |
 | **Planned, not released** | fin-conventions · settlement-calendar · QLF · DeBou |
 
 ## Contribute

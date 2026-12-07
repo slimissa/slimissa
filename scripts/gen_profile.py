@@ -24,11 +24,12 @@ BUMP_DAYS = 7      # how long a new version is flagged with ▲
 KEEP_BUMPS = 12    # release-tape history length
 
 # name: (x, y, kind) on the map; pos None = not on the map, but still versioned in the README and tape
+# kind: live = public, queried · private = drawn on the map, never queried or linked · planned = dashed
 REPOS = {
     "iso3166": (30, 70, "live"), "iso10383": (255, 70, "live"),
-    "exchange-calendar": (480, 70, "live"), "LAS_Shell": (705, 70, "live"),
+    "exchange-calendar": (480, 70, "live"), "LAS_Shell": (705, 70, "private"),
     "iso4217": (30, 250, "live"), "asset-identifiers": (255, 250, "live"),
-    "corporate-actions": (480, 250, "live"), "Tempus": (705, 250, "live"),
+    "corporate-actions": (480, 250, "live"), "Tempus": (705, 250, "private"),
     "fin-conventions": (255, 410, "planned"), "settlement-calendar": (480, 410, "planned"),
     "cagoule": (None, None, "live"),
 }
@@ -173,6 +174,8 @@ def ecosystem_svg(info):
         rec = info.get(name, {})
         if kind == "planned":
             sub, cls = "planned", "node planned"
+        elif kind == "private":
+            sub, cls = "private · in dev", "node private"
         else:
             v = rec.get("version") or rec.get("status") or "n/a"
             age = rec.get("pushed_days_ago")
@@ -189,6 +192,7 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 .hot rect{{stroke:#f2b84b;animation:glow 2.4s ease-in-out infinite}} .hot .v{{fill:#f2b84b}}
 @keyframes glow{{0%,100%{{stroke-opacity:.35}}50%{{stroke-opacity:1}}}}
 .planned rect{{fill:none;stroke:#44567a;stroke-dasharray:4 4}} .planned .n,.planned .v{{fill:#6f86ad}}
+.private rect{{fill:#0e1626;stroke:#3a4a6b;stroke-dasharray:1 3}} .private .v{{fill:#6f86ad;font-style:italic}}
 .flow{{fill:none;stroke:#7aa2ff;stroke-width:1.6;stroke-dasharray:5 9;opacity:.8;animation:d 1.4s linear infinite}}
 @keyframes d{{to{{stroke-dashoffset:-14}}}}
 .cap{{font-size:12px;fill:#6f86ad}}
@@ -204,7 +208,7 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
 def readme_block(info, bumps):
     rows = ["| Project | Version | Since | Previous |", "|---|---|---|---|"]
     for name, (_, _, kind) in REPOS.items():
-        if kind == "planned": continue
+        if kind != "live": continue
         rec = info.get(name, {})
         v = rec.get("version")
         cell = f"`{v}`" + (" 🟢 ▲" if hot(rec) else "") if v else (rec.get("status") or "n/a")
@@ -236,7 +240,7 @@ def main():
     old, bumps = state.get("repos", {}), state.get("bumps", [])
     info, read = {}, 0
     for name, (_, _, kind) in REPOS.items():
-        if kind == "planned": continue
+        if kind != "live": continue
         prev = dict(old.get(name, {}))
         try:
             v, age = fetch(name, fixture); read += 1
@@ -248,7 +252,7 @@ def main():
             print(f"warn: {name}: {e}", file=sys.stderr); info[name] = prev; continue
         rec = {"version": v, "pushed_days_ago": age, "since": prev.get("since"), "from": prev.get("from")}
         if v is None:
-            rec["status"] = "no tag"
+            rec["status"] = "unreleased"
         elif v != prev.get("version"):
             first_sight = prev.get("version") is None
             rec["from"] = prev.get("version")
