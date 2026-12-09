@@ -227,19 +227,13 @@
       "from": "v1.1.2",
       "repo": "iso10383",
       "to": "v1.1.3"
-    },
-    {
-      "date": "2026-11-08",
-      "from": "v1.1.1",
-      "repo": "iso10383",
-      "to": "v1.1.2"
     }
   ],
-  "generated_at": "2026-12-08T23:32:04Z",
+  "generated_at": "2026-12-09T11:18:40Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 50,
+      "pushed_days_ago": 51,
       "since": null,
       "status": "built, release pending",
       "version": null
@@ -253,7 +247,7 @@
     },
     "corporate-actions": {
       "from": "v1.3.0",
-      "pushed_days_ago": 22,
+      "pushed_days_ago": 23,
       "since": "2026-11-16",
       "status": null,
       "version": "v1.3.1"

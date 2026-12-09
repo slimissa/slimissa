@@ -29,7 +29,7 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 
 **Release tape:** `2026-12-08` **iso3166** v1.14.4 → v1.14.5 · `2026-12-08` **iso3166** v1.14.3 → v1.14.4 · `2026-12-07` **iso3166** v1.14.2 → v1.14.3 · `2026-12-07` **exchange-calendar** v2.42.1 → v2.43.0 · `2026-12-06` **iso3166** v1.14.1 → v1.14.2 · `2026-11-29` **iso3166** v1.14.0 → v1.14.1
 
-<sub>Refreshed 2026-12-08 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
+<sub>Refreshed 2026-12-09 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
 <!-- versions:end -->
 
 | | |
