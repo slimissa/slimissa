@@ -217,60 +217,60 @@
       "to": "v1.1.5"
     }
   ],
-  "generated_at": "2026-12-10T02:58:53Z",
+  "generated_at": "2026-12-10T22:38:39Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 51,
+      "pushed_days_ago": 52,
       "since": null,
       "status": "built, release pending",
       "version": null
     },
     "cagoule": {
       "from": "v3.0.0",
-      "pushed_days_ago": 116,
+      "pushed_days_ago": 117,
       "since": "2026-08-10",
       "status": null,
       "version": "v3.1.0"
     },
     "corporate-actions": {
       "from": "v1.3.0",
-      "pushed_days_ago": 23,
+      "pushed_days_ago": 24,
       "since": "2026-11-16",
       "status": null,
       "version": "v1.3.1"
     },
     "exchange-calendar": {
       "from": "v2.42.1",
-      "pushed_days_ago": 2,
+      "pushed_days_ago": 3,
       "since": "2026-12-07",
       "status": null,
       "version": "v2.43.0"
     },
     "iso10383": {
       "from": "v1.1.8",
-      "pushed_days_ago": 15,
+      "pushed_days_ago": 16,
       "since": "2026-11-24",
       "status": null,
       "version": "v1.1.9"
     },
     "iso3166": {
       "from": "v1.14.4",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 2,
       "since": "2026-12-08",
       "status": null,
       "version": "v1.14.5"
     },
     "iso4217": {
       "from": "v1.9.6",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 2,
       "since": "2026-11-28",
       "status": null,
       "version": "v1.9.7"
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 16,
+      "pushed_days_ago": 17,
       "since": null,
       "status": "unreleased",
       "version": null
