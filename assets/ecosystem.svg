@@ -26,9 +26,9 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <g class="node private"><rect x="705" y="70" width="170" height="56" rx="8"/><text class="n" x="717" y="93">LAS_Shell</text><text class="v" x="717" y="113">private · in dev</text></g>
 <g class="node"><rect x="30" y="250" width="170" height="56" rx="8"/><text class="n" x="42" y="273">iso4217</text><text class="v" x="42" y="293">v1.9.7 · 2d ago</text></g>
 <g class="node"><rect x="255" y="250" width="170" height="56" rx="8"/><text class="n" x="267" y="273">asset-identifiers</text><text class="v" x="267" y="293" style="font-size:11.5px">built, release pending</text></g>
-<g class="node"><rect x="480" y="250" width="170" height="56" rx="8"/><text class="n" x="492" y="273">corporate-actions</text><text class="v" x="492" y="293">v1.3.1 · 24d ago</text></g>
+<g class="node"><rect x="480" y="250" width="170" height="56" rx="8"/><text class="n" x="492" y="273">corporate-actions</text><text class="v" x="492" y="293">v1.3.1 · 25d ago</text></g>
 <g class="node private"><rect x="705" y="250" width="170" height="56" rx="8"/><text class="n" x="717" y="273">Tempus</text><text class="v" x="717" y="293">private · in dev</text></g>
 <g class="node planned"><rect x="255" y="410" width="170" height="56" rx="8"/><text class="n" x="267" y="433">fin-conventions</text><text class="v" x="267" y="453">planned</text></g>
 <g class="node planned"><rect x="480" y="410" width="170" height="56" rx="8"/><text class="n" x="492" y="433" style="font-size:12.5px">settlement-calendar</text><text class="v" x="492" y="453">planned</text></g>
-<text class="cap" x="40" y="504">standards flow right to the tools that consume them · ▲ = new version in the last 7 days · refreshed 2026-12-10</text>
+<text class="cap" x="40" y="504">standards flow right to the tools that consume them · ▲ = new version in the last 7 days · refreshed 2026-12-11</text>
 </svg>
