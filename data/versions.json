@@ -1,6 +1,18 @@
 {
   "bumps": [
     {
+      "date": "2026-12-13",
+      "from": "v2.43.0",
+      "repo": "exchange-calendar",
+      "to": "v2.43.1"
+    },
+    {
+      "date": "2026-12-13",
+      "from": "v1.3.1",
+      "repo": "corporate-actions",
+      "to": "v1.3.2"
+    },
+    {
       "date": "2026-12-08",
       "from": "v1.14.4",
       "repo": "iso3166",
@@ -205,11 +217,11 @@
       "to": "v1.1.7"
     }
   ],
-  "generated_at": "2026-12-13T04:23:28Z",
+  "generated_at": "2026-12-13T21:30:28Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 54,
+      "pushed_days_ago": 55,
       "since": null,
       "status": "built, release pending",
       "version": null
@@ -222,43 +234,43 @@
       "version": "v3.1.0"
     },
     "corporate-actions": {
-      "from": "v1.3.0",
-      "pushed_days_ago": 26,
-      "since": "2026-11-16",
+      "from": "v1.3.1",
+      "pushed_days_ago": 0,
+      "since": "2026-12-13",
       "status": null,
-      "version": "v1.3.1"
+      "version": "v1.3.2"
     },
     "exchange-calendar": {
-      "from": "v2.42.1",
-      "pushed_days_ago": 5,
-      "since": "2026-12-07",
+      "from": "v2.43.0",
+      "pushed_days_ago": 0,
+      "since": "2026-12-13",
       "status": null,
-      "version": "v2.43.0"
+      "version": "v2.43.1"
     },
     "iso10383": {
       "from": "v1.1.8",
-      "pushed_days_ago": 18,
+      "pushed_days_ago": 19,
       "since": "2026-11-24",
       "status": null,
       "version": "v1.1.9"
     },
     "iso3166": {
       "from": "v1.14.4",
-      "pushed_days_ago": 4,
+      "pushed_days_ago": 5,
       "since": "2026-12-08",
       "status": null,
       "version": "v1.14.5"
     },
     "iso4217": {
       "from": "v1.9.6",
-      "pushed_days_ago": 4,
+      "pushed_days_ago": 5,
       "since": "2026-11-28",
       "status": null,
       "version": "v1.9.7"
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 19,
+      "pushed_days_ago": 20,
       "since": null,
       "status": "unreleased",
       "version": null
@@ -271,10 +283,10 @@
     "corporate-actions": {
       "v1.2.3": "2026-10-21",
       "v1.3.0": "2026-11-15",
-      "v1.3.1": "2026-11-16"
+      "v1.3.1": "2026-11-16",
+      "v1.3.2": "2026-12-13"
     },
     "exchange-calendar": {
-      "v2.33.0": "2026-11-23",
       "v2.34.0": "2026-11-23",
       "v2.35.0": "2026-11-24",
       "v2.36.0": "2026-11-24",
@@ -285,7 +297,8 @@
       "v2.41.0": "2026-11-28",
       "v2.42.0": "2026-11-29",
       "v2.42.1": "2026-11-29",
-      "v2.43.0": "2026-12-07"
+      "v2.43.0": "2026-12-07",
+      "v2.43.1": "2026-12-13"
     },
     "iso10383": {
       "v1.1.1": "2026-11-06",
