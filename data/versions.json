@@ -229,7 +229,7 @@
       "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-17T12:59:35Z",
+  "generated_at": "2026-12-17T22:03:23Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -240,28 +240,28 @@
     },
     "cagoule": {
       "from": "v3.0.0",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 0,
       "since": "2026-08-10",
       "status": null,
       "version": "v3.1.0"
     },
     "corporate-actions": {
       "from": "v1.3.1",
-      "pushed_days_ago": 3,
+      "pushed_days_ago": 4,
       "since": "2026-12-13",
       "status": null,
       "version": "v1.3.2"
     },
     "exchange-calendar": {
       "from": "v2.43.2",
-      "pushed_days_ago": 2,
+      "pushed_days_ago": 3,
       "since": "2026-12-14",
       "status": null,
       "version": "v2.43.3"
     },
     "iso10383": {
       "from": "v1.1.9",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 2,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.1.10"
@@ -275,14 +275,14 @@
     },
     "iso4217": {
       "from": "v1.9.6",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 2,
       "since": "2026-11-28",
       "status": null,
       "version": "v1.9.7"
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 23,
+      "pushed_days_ago": 24,
       "since": null,
       "status": "unreleased",
       "version": null
