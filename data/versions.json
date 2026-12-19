@@ -229,7 +229,7 @@
       "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-19T12:00:39Z",
+  "generated_at": "2026-12-19T17:01:48Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -240,21 +240,21 @@
     },
     "cagoule": {
       "from": "v3.0.0",
-      "pushed_days_ago": 1,
+      "pushed_days_ago": 0,
       "since": "2026-08-10",
       "status": null,
       "version": "v3.1.0"
     },
     "corporate-actions": {
       "from": "v1.3.1",
-      "pushed_days_ago": 5,
+      "pushed_days_ago": 6,
       "since": "2026-12-13",
       "status": null,
       "version": "v1.3.2"
     },
     "exchange-calendar": {
       "from": "v2.43.2",
-      "pushed_days_ago": 4,
+      "pushed_days_ago": 5,
       "since": "2026-12-14",
       "status": null,
       "version": "v2.43.3"
@@ -275,7 +275,7 @@
     },
     "iso4217": {
       "from": "v1.9.6",
-      "pushed_days_ago": 3,
+      "pushed_days_ago": 4,
       "since": "2026-11-28",
       "status": null,
       "version": "v1.9.7"
