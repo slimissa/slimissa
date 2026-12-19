@@ -229,7 +229,7 @@
       "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-19T17:01:48Z",
+  "generated_at": "2026-12-19T21:15:43Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -261,7 +261,7 @@
     },
     "iso10383": {
       "from": "v1.1.9",
-      "pushed_days_ago": 3,
+      "pushed_days_ago": 4,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.1.10"
@@ -282,7 +282,7 @@
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 25,
+      "pushed_days_ago": 26,
       "since": null,
       "status": "unreleased",
       "version": null
