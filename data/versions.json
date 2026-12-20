@@ -229,7 +229,7 @@
       "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-19T21:15:43Z",
+  "generated_at": "2026-12-20T04:57:07Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -254,7 +254,7 @@
     },
     "exchange-calendar": {
       "from": "v2.43.2",
-      "pushed_days_ago": 5,
+      "pushed_days_ago": 0,
       "since": "2026-12-14",
       "status": null,
       "version": "v2.43.3"
@@ -268,7 +268,7 @@
     },
     "iso3166": {
       "from": "v1.15.1",
-      "pushed_days_ago": 4,
+      "pushed_days_ago": 5,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.15.2"
