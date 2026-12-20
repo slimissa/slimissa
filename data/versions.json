@@ -229,11 +229,11 @@
       "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-20T04:57:07Z",
+  "generated_at": "2026-12-20T12:11:07Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 5,
+      "pushed_days_ago": 6,
       "since": null,
       "status": "built, release pending",
       "version": null
