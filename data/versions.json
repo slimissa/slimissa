@@ -221,15 +221,9 @@
       "from": "v1.12.8",
       "repo": "iso3166",
       "to": "v1.12.9"
-    },
-    {
-      "date": "2026-11-20",
-      "from": "v1.12.7",
-      "repo": "iso3166",
-      "to": "v1.12.8"
     }
   ],
-  "generated_at": "2026-12-20T21:34:54Z",
+  "generated_at": "2026-12-21T05:36:54Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -240,7 +234,7 @@
     },
     "cagoule": {
       "from": "v3.0.0",
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": "2026-08-10",
       "status": null,
       "version": "v3.1.0"
@@ -254,7 +248,7 @@
     },
     "exchange-calendar": {
       "from": "v2.43.2",
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": "2026-12-14",
       "status": null,
       "version": "v2.43.3"
@@ -268,7 +262,7 @@
     },
     "iso3166": {
       "from": "v1.15.1",
-      "pushed_days_ago": 5,
+      "pushed_days_ago": 6,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.15.2"
