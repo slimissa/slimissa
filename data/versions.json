@@ -2,6 +2,12 @@
   "bumps": [
     {
       "date": "2026-12-22",
+      "from": "v2.43.4",
+      "repo": "exchange-calendar",
+      "to": "v2.44.0"
+    },
+    {
+      "date": "2026-12-22",
       "from": "v2.43.3",
       "repo": "exchange-calendar",
       "to": "v2.43.4"
@@ -223,11 +229,11 @@
       "to": "v1.12.10"
     }
   ],
-  "generated_at": "2026-12-22T00:32:41Z",
+  "generated_at": "2026-12-22T13:57:46Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": null,
       "status": "built, release pending",
       "version": null
@@ -247,11 +253,11 @@
       "version": "v1.3.2"
     },
     "exchange-calendar": {
-      "from": "v2.43.3",
+      "from": "v2.43.4",
       "pushed_days_ago": 0,
       "since": "2026-12-22",
       "status": null,
-      "version": "v2.43.4"
+      "version": "v2.44.0"
     },
     "iso10383": {
       "from": "v1.1.9",
@@ -262,7 +268,7 @@
     },
     "iso3166": {
       "from": "v1.15.1",
-      "pushed_days_ago": 6,
+      "pushed_days_ago": 7,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.15.2"
@@ -293,7 +299,6 @@
       "v1.3.2": "2026-12-13"
     },
     "exchange-calendar": {
-      "v2.37.0": "2026-11-26",
       "v2.38.0": "2026-11-26",
       "v2.39.0": "2026-11-27",
       "v2.40.0": "2026-11-28",
@@ -304,7 +309,8 @@
       "v2.43.1": "2026-12-13",
       "v2.43.2": "2026-12-14",
       "v2.43.3": "2026-12-14",
-      "v2.43.4": "2026-12-22"
+      "v2.43.4": "2026-12-22",
+      "v2.44.0": "2026-12-22"
     },
     "iso10383": {
       "v1.1.1": "2026-11-06",
