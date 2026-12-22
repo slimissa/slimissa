@@ -2,6 +2,12 @@
   "bumps": [
     {
       "date": "2026-12-22",
+      "from": "v1.15.2",
+      "repo": "iso3166",
+      "to": "v1.15.3"
+    },
+    {
+      "date": "2026-12-22",
       "from": "v2.43.4",
       "repo": "exchange-calendar",
       "to": "v2.44.0"
@@ -229,7 +235,7 @@
       "to": "v1.12.10"
     }
   ],
-  "generated_at": "2026-12-22T13:57:46Z",
+  "generated_at": "2026-12-22T23:03:42Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -240,14 +246,14 @@
     },
     "cagoule": {
       "from": "v3.0.0",
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": "2026-08-10",
       "status": null,
       "version": "v3.1.0"
     },
     "corporate-actions": {
       "from": "v1.3.1",
-      "pushed_days_ago": 8,
+      "pushed_days_ago": 9,
       "since": "2026-12-13",
       "status": null,
       "version": "v1.3.2"
@@ -261,17 +267,17 @@
     },
     "iso10383": {
       "from": "v1.1.9",
-      "pushed_days_ago": 6,
+      "pushed_days_ago": 0,
       "since": "2026-12-15",
       "status": null,
       "version": "v1.1.10"
     },
     "iso3166": {
-      "from": "v1.15.1",
-      "pushed_days_ago": 7,
-      "since": "2026-12-15",
+      "from": "v1.15.2",
+      "pushed_days_ago": 0,
+      "since": "2026-12-22",
       "status": null,
-      "version": "v1.15.2"
+      "version": "v1.15.3"
     },
     "iso4217": {
       "from": "v1.9.6",
@@ -282,7 +288,7 @@
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 28,
+      "pushed_days_ago": 29,
       "since": null,
       "status": "unreleased",
       "version": null
@@ -325,7 +331,6 @@
       "v1.1.9": "2026-11-24"
     },
     "iso3166": {
-      "v1.12.13": "2026-11-23",
       "v1.12.14": "2026-11-24",
       "v1.13.0": "2026-11-26",
       "v1.14.0": "2026-11-27",
@@ -336,7 +341,8 @@
       "v1.14.5": "2026-12-08",
       "v1.15.0": "2026-12-14",
       "v1.15.1": "2026-12-14",
-      "v1.15.2": "2026-12-15"
+      "v1.15.2": "2026-12-15",
+      "v1.15.3": "2026-12-22"
     },
     "iso4217": {
       "v1.9.4": "2026-10-28",
