@@ -217,11 +217,11 @@
       "to": "v2.37.0"
     }
   ],
-  "generated_at": "2026-12-26T05:50:45Z",
+  "generated_at": "2026-12-26T12:58:59Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
-      "pushed_days_ago": 4,
+      "pushed_days_ago": 5,
       "since": null,
       "status": "built, release pending",
       "version": null
