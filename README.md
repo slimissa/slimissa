@@ -18,18 +18,18 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 <!-- versions:start -->
 | Project | Version | Since | Previous |
 |---|---|---|---|
-| [iso3166](https://github.com/slimissa/iso3166) | `v1.15.8` 🟢 ▲ | 2026-12-25 | `v1.15.7` |
+| [iso3166](https://github.com/slimissa/iso3166) | `v1.15.9` 🟢 ▲ | 2026-12-26 | `v1.15.8` |
 | [iso10383](https://github.com/slimissa/iso10383) | `v1.2.0` 🟢 ▲ | 2026-12-24 | `v1.1.10` |
 | [exchange-calendar](https://github.com/slimissa/exchange-calendar) | `v2.44.0` 🟢 ▲ | 2026-12-22 | `v2.43.4` |
-| [iso4217](https://github.com/slimissa/iso4217) | `v1.9.7` | 2026-11-28 | `v1.9.6` |
+| [iso4217](https://github.com/slimissa/iso4217) | `v2.0.0` 🟢 ▲ | 2026-12-26 | `v1.9.7` |
 | [asset-identifiers](https://github.com/slimissa/asset-identifiers) | built, release pending | – | – |
 | [corporate-actions](https://github.com/slimissa/corporate-actions) | `v1.3.2` | 2026-12-13 | `v1.3.1` |
 | [cagoule](https://github.com/slimissa/cagoule) | `v3.1.0` | 2026-08-10 | `v3.0.0` |
 | [qlf-sentinel](https://github.com/slimissa/qlf-sentinel) | unreleased | – | – |
 
-**Release tape:** `2026-12-25` **iso3166** v1.15.7 → v1.15.8 · `2026-12-24` **iso3166** v1.15.6 → v1.15.7 · `2026-12-24` **iso10383** v1.1.10 → v1.2.0 · `2026-12-23` **iso3166** v1.15.5 → v1.15.6 · `2026-12-23` **iso3166** v1.15.4 → v1.15.5 · `2026-12-23` **iso3166** v1.15.3 → v1.15.4
+**Release tape:** `2026-12-26` **iso4217** v1.9.7 → v2.0.0 · `2026-12-26` **iso3166** v1.15.8 → v1.15.9 · `2026-12-25` **iso3166** v1.15.7 → v1.15.8 · `2026-12-24` **iso3166** v1.15.6 → v1.15.7 · `2026-12-24` **iso10383** v1.1.10 → v1.2.0 · `2026-12-23` **iso3166** v1.15.5 → v1.15.6
 
-<sub>Refreshed 2026-12-25 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
+<sub>Refreshed 2026-12-26 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
 <!-- versions:end -->
 
 | | |
