@@ -217,7 +217,7 @@
       "to": "v2.37.0"
     }
   ],
-  "generated_at": "2026-12-26T12:58:59Z",
+  "generated_at": "2026-12-26T21:48:15Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -235,7 +235,7 @@
     },
     "corporate-actions": {
       "from": "v1.3.1",
-      "pushed_days_ago": 12,
+      "pushed_days_ago": 13,
       "since": "2026-12-13",
       "status": null,
       "version": "v1.3.2"
@@ -249,7 +249,7 @@
     },
     "iso10383": {
       "from": "v1.1.10",
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": "2026-12-24",
       "status": null,
       "version": "v1.2.0"
@@ -270,7 +270,7 @@
     },
     "qlf-sentinel": {
       "from": null,
-      "pushed_days_ago": 32,
+      "pushed_days_ago": 33,
       "since": null,
       "status": "unreleased",
       "version": null
