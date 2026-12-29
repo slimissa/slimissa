@@ -217,7 +217,7 @@
       "to": "v2.42.0"
     }
   ],
-  "generated_at": "2026-12-29T07:03:17Z",
+  "generated_at": "2026-12-29T19:56:09Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -235,7 +235,7 @@
     },
     "corporate-actions": {
       "from": "v1.3.1",
-      "pushed_days_ago": 15,
+      "pushed_days_ago": 16,
       "since": "2026-12-13",
       "status": null,
       "version": "v1.3.2"
@@ -256,7 +256,7 @@
     },
     "iso3166": {
       "from": "v1.15.11",
-      "pushed_days_ago": 0,
+      "pushed_days_ago": 1,
       "since": "2026-12-28",
       "status": null,
       "version": "v1.15.12"
