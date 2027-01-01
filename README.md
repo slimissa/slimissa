@@ -19,7 +19,7 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 | Project | Version | Since | Previous |
 |---|---|---|---|
 | [iso3166](https://github.com/slimissa/iso3166) | `v1.15.12` 🟢 ▲ | 2026-12-28 | `v1.15.11` |
-| [iso10383](https://github.com/slimissa/iso10383) | `v1.2.0` 🟢 ▲ | 2026-12-24 | `v1.1.10` |
+| [iso10383](https://github.com/slimissa/iso10383) | `v1.2.0` | 2026-12-24 | `v1.1.10` |
 | [exchange-calendar](https://github.com/slimissa/exchange-calendar) | `v2.45.0` 🟢 ▲ | 2026-12-28 | `v2.44.2` |
 | [iso4217](https://github.com/slimissa/iso4217) | `v2.0.3` 🟢 ▲ | 2026-12-28 | `v2.0.2` |
 | [asset-identifiers](https://github.com/slimissa/asset-identifiers) | not public | – | – |
@@ -29,7 +29,7 @@ I build verifiable infrastructure for quantitative finance: reference-data regis
 
 **Release tape:** `2026-12-28` **iso4217** v2.0.2 → v2.0.3 · `2026-12-28` **iso4217** v2.0.1 → v2.0.2 · `2026-12-28` **iso3166** v1.15.11 → v1.15.12 · `2026-12-28` **iso3166** v1.15.10 → v1.15.11 · `2026-12-28` **exchange-calendar** v2.44.2 → v2.45.0 · `2026-12-27` **iso4217** v2.0.0 → v2.0.1
 
-<sub>Refreshed 2026-12-31 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
+<sub>Refreshed 2027-01-01 from the GitHub API by `scripts/gen_profile.py`. ▲ = new version in the last 7 days.</sub>
 <!-- versions:end -->
 
 | | |

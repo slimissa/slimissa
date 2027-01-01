@@ -199,7 +199,7 @@
       "to": "v1.14.2"
     }
   ],
-  "generated_at": "2026-12-31T23:35:23Z",
+  "generated_at": "2027-01-01T06:50:20Z",
   "repos": {
     "asset-identifiers": {
       "from": null,
@@ -224,7 +224,7 @@
     },
     "exchange-calendar": {
       "from": "v2.44.2",
-      "pushed_days_ago": 2,
+      "pushed_days_ago": 3,
       "since": "2026-12-28",
       "status": null,
       "version": "v2.45.0"
